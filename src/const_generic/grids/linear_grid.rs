@@ -77,7 +77,10 @@ impl<const D: usize, const DIM_OUT: usize> LinearGrid<D, DIM_OUT>
     pub fn base_mut(&mut self) -> &mut SparseGridBase<D, DIM_OUT> {
         &mut self.0
     }    
-    
+    pub fn get_storage(&self) -> &SparseGridData<D>
+    {
+        &self.base().storage
+    }
     pub fn hierarchize(&mut self) -> Result<(), SGError>{
         if !self.0.has_boundary()
         {
@@ -933,9 +936,7 @@ fn check_coarsen_noop_preserves_node_and_value_order()
     let before_values = grid.values().clone();
     let before_alpha = grid.alpha().to_vec();
 
-    let noop_functor = UserDefinedRefinement {
-        fun_eval: &|_, _, _| 1.0,
-    };
+    let noop_functor = UserDefinedRefinement::new(&|_, _, _| 1.0);
 
     let removed = grid.coarsen(&noop_functor, 0.5);
     assert_eq!(removed, 0, "coarsen should keep every node for this test");

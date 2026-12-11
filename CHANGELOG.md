@@ -9,6 +9,11 @@
 ### Removed
 ### Fixed
 -->
+# [0.8.8]
+
+### Added
+Added anisotropic refinement support to `UserDefinedRefinement` (both `const_generic` and `dynamic`) via `eval_per_dimension` and an optional `UserPerDimensionRefinementFunction` callback (`with_per_dimension`). When no custom per-dimension callback is supplied, `eval_per_dimension` falls back to the same level-weighting heuristic as `SurplusRefinement`.
+
 # [0.8.7]
 
 ### Fixed

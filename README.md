@@ -10,13 +10,13 @@ Add SGRust to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-sgrust = "0.8.6"
+sgrust = "0.8.8"
 ```
 
 The default feature set includes `rkyv` serialization support. Parallel batch operations are available with the optional `rayon` feature:
 
 ```toml
-sgrust = { version = "0.8.6", features = ["rayon"] }
+sgrust = { version = "0.8.8", features = ["rayon"] }
 ```
 
 ## Which Grid Should I Use?
